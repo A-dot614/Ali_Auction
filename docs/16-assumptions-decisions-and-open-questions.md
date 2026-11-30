@@ -2,7 +2,11 @@
 
 This register prevents unspecified business rules from being silently invented during implementation.
 
+<<<<<<< HEAD
 ## 1. Business-plan source facts (business facts only; the technology stack below has since been updated by the project owner)
+=======
+## 1. Source-derived facts
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 
 The business plan explicitly states:
 - AliAuction Inc.; Toronto, Ontario, Canada.
@@ -11,7 +15,11 @@ The business plan explicitly states:
 - Timed auctions and proxy bidding in MVP.
 - Stripe Connect and PayPal Business as planned payment processors.
 - Canada Post, Purolator and UPS Canada as planned carrier partners.
+<<<<<<< HEAD
 - The original business plan proposed an earlier web/backend/mobile stack. That historical proposal is superseded by the project owner's current approved stack: GitHub, Laravel 13, React.js, REST APIs, PostgreSQL 16, Docker, TypeScript, Redis queue and Flutter. Laravel Broadcasting/Reverb is a proposed supporting option for real-time auction updates, subject to approval.
+=======
+- React/Next.js, Node.js/Express, GraphQL, PostgreSQL, Redis, Socket.io, AWS Canada, Elasticsearch, React Native, Docker, Kubernetes, GitHub Actions and Datadog as proposed stack.
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 - Basic, Professional and Enterprise seller subscription tiers.
 - 8% transaction commission in the revenue model.
 - First five listings per month free; CAD $1.99 for additional listings.
@@ -20,12 +28,15 @@ The business plan explicitly states:
 - High-value escrow concept for items CAD $500+.
 - Phase 1 Months 1–4, Phase 2 Months 5–8, Phase 3 Months 9–12.
 
+<<<<<<< HEAD
 ## 1A. Current approved technology stack (supersedes the earlier proposed stack)
 
 The project owner has confirmed this implementation stack: GitHub; Laravel 13; React.js; REST APIs; PostgreSQL 16; Docker; TypeScript; Redis queue; and Flutter. Backend examples and implementation tasks must use Laravel/PHP. Web examples must use React.js/TypeScript. Mobile examples must use Flutter/Dart. Client/server communication must use REST/JSON. Do not use the earlier Next.js, Node.js/Express, GraphQL or React Native proposal as the implementation baseline.
 
 Laravel Broadcasting/Reverb may be evaluated as a supporting real-time transport for auction updates. It does not replace REST APIs or PostgreSQL and remains an implementation decision.
 
+=======
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 ## 2. Assumptions used in this implementation pack
 
 These are proposed implementation defaults, not confirmed requirements:
@@ -36,8 +47,13 @@ These are proposed implementation defaults, not confirmed requirements:
 - Financial values use integer minor units.
 - Auction time decisions use server UTC time.
 - Public users see accepted bid history but not proxy maximums.
+<<<<<<< HEAD
 - MVP uses a Laravel 13 modular monolith rather than many microservices.
 - Search may start with PostgreSQL 16 and move to a dedicated search engine only when justified.
+=======
+- MVP uses a modular monolith rather than many microservices.
+- Search may start with PostgreSQL and move to Elasticsearch when justified.
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 - Manual shipping configuration may be used if carrier APIs are not ready.
 - High-risk admin actions require audit logs and may require dual approval.
 
@@ -58,6 +74,7 @@ These are proposed implementation defaults, not confirmed requirements:
 13. Are deposits or pre-authorizations required for high-value bids?
 14. What happens if a user is suspended while bidding?
 
+<<<<<<< HEAD
 ### Slice 4a placeholder decisions (recorded 2026-11-16)
 
 Slice 4a implements auction creation and manual bidding behind `FEATURE_LIVE_BIDDING_ENABLED`, which remains **OFF by default** and is asserted off at API startup. Live bidding is code-complete but **enabled for no user**. The items below remain **OPEN**; the values in Slice 4a are placeholders, marked `NOT FOR PRODUCTION` in code and not approved rules.
@@ -72,6 +89,8 @@ Slice 4a implements auction creation and manual bidding behind `FEATURE_LIVE_BID
 - **§3 #8 Reserve status visible to bidders:** **not implemented** (reserve disabled).
 - **§3 #9 Seller cancellation after the first bid:** **OPEN**. The state machine allows cancellation only from `scheduled` with no bids; cancel-after-bid is not implemented.
 
+=======
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 ## 4. Decisions required for fees and revenue
 
 1. Is the 8% commission charged to buyer, seller or split?

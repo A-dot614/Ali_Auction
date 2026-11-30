@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Environment / secrets — NEVER commit
 .env
 .env.*
@@ -35,3 +36,38 @@ backend/bootstrap/cache/*.php
 .vscode/
 *.iml
 .DS_Store
+=======
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+dist/
+build/
+coverage/
+
+# Env/secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Docker/local data
+.docker/
+tmp/
+
+# Misc
+*.tsbuildinfo
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718

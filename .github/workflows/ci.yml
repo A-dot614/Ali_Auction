@@ -1,5 +1,6 @@
 name: CI
 
+<<<<<<< HEAD
 # Verification only. There is deliberately no automatic production deployment,
 # registry push, or secret use: releases are manual and require an owner-signed
 # release checklist and the unresolved proxy/monitoring blockers noted below.
@@ -259,3 +260,41 @@ jobs:
             echo 'INFRA-05: TRUSTED_PROXIES is empty in env templates. Laravel proxy-trust wiring and spoof tests are implemented; the release checklist must verify owner-supplied proxy CIDRs.'
             echo 'OBS-01/INFRA-13: no monitoring destination is configured or tested; docker/monitoring/alerts.example.yml is advisory only.'
           } >> "$GITHUB_STEP_SUMMARY"
+=======
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Typecheck
+        run: pnpm -r --if-present typecheck
+
+      - name: Lint
+        run: pnpm -r --if-present lint
+
+      - name: Test
+        run: pnpm -r --if-present test
+
+      - name: Build
+        run: pnpm -r --if-present build
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718

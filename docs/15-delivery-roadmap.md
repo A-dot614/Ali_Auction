@@ -48,7 +48,11 @@ Exit criteria:
 ## Phase 2 — Enhancements (business-plan Months 5–8)
 
 Deliverables:
+<<<<<<< HEAD
 - Flutter mobile applications for Android and iOS.
+=======
+- Native mobile apps (React Native).
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 - Seller analytics and reporting.
 - Advanced automated bidding.
 - Snipe protection and configurable bid increments.

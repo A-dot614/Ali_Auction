@@ -65,7 +65,11 @@ A safe implementation must:
 - Define how ties are resolved.
 - Define the minimum increment.
 - Define what happens when a bidder changes their maximum.
+<<<<<<< HEAD
 - Ensure a bidder's maximum is never exposed in REST API responses, logs, real-time events or admin screens without explicit need.
+=======
+- Ensure a bidder's maximum is never exposed in GraphQL, logs, socket events or admin screens without explicit need.
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 - Process competing proxy bids deterministically under transaction control.
 
 **Decision required:** Exact price calculation and tie-breaking algorithm. This must be documented with examples before coding.

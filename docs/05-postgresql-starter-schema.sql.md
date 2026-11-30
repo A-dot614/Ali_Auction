@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # PostgreSQL 16 Starter Schema
+=======
+# PostgreSQL Starter Schema
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 
 This is a starter DDL blueprint for core MVP entities, not a complete production migration. Review naming, constraints, privacy, indexing, retention and provider requirements with the engineering team. Split into ordered migration files before implementation.
 

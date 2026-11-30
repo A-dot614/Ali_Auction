@@ -1,6 +1,10 @@
 # Database Design — AliAuction.ca
 
+<<<<<<< HEAD
 **Primary database:** PostgreSQL 16  
+=======
+**Primary database proposed in source:** PostgreSQL  
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 **Design status:** Conceptual logical model; validate before migrations  
 **Currency baseline:** CAD  
 **Time storage:** Store timestamps in UTC (`timestamptz`); render in user/local timezone.

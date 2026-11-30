@@ -35,7 +35,11 @@ These are targets and proposed controls, not evidence of current compliance.
 - Apply CSP, HSTS and secure headers.
 - Protect file uploads with size/type validation, malware scanning and safe object-storage policies.
 - Prevent IDOR/BOLA by checking ownership and permissions on every object request.
+<<<<<<< HEAD
 - Protect REST APIs against excessive request rates, oversized payloads, abusive pagination and resource-exhaustion patterns.
+=======
+- Protect GraphQL against excessive depth, complexity and batching abuse.
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 - Use rate limits for bidding, login, registration, reports and checkout.
 - Perform dependency scanning, secret scanning and static analysis in CI.
 - Maintain a vulnerability remediation process.

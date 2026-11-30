@@ -12,9 +12,15 @@
 - Subscription entitlement logic.
 
 ### Integration tests
+<<<<<<< HEAD
 - PostgreSQL 16 transactions, migrations and concurrency.
 - Redis queue, cache and lock behaviour.
 - REST API authentication, validation and authorization.
+=======
+- PostgreSQL transactions and concurrency.
+- Redis cache/lock behaviour.
+- GraphQL authorization.
+>>>>>>> c716af6bb17f6c409f62f8abbaef8cc861720718
 - Payment provider sandbox and webhook processing.
 - Carrier API adapters.
 - Search indexing.

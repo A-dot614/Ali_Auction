@@ -157,32 +157,45 @@ class ProjectStatusReportService
      */
     public function renderHtml(array $payload): string
     {
-        $rows = fn (array $items, string $marker, string $colour): string => $items === []
-            ? '<p style="margin:0 0 4px;color:#6b7280;font-size:13px;">Nothing recorded yet.</p>'
-            : implode('', array_map(function (array $item) use ($marker, $colour): string {
-                $area = $item['area'] !== null && $item['area'] !== ''
-                    ? sprintf(
-                        '<span style="display:inline-block;margin-bottom:4px;padding:1px 7px;border-radius:999px;background:#f3f0e7;color:#4b5563;font-size:11px;text-transform:uppercase;letter-spacing:.06em;">%s</span>',
-                        e($item['area']),
-                    )
-                    : '';
+        $rows = function (array $items, string $marker, string $colour): string {
+            if ($items === []) {
+                return '<p style="margin:0 0 4px;color:#6b7280;font-size:13px;">Nothing recorded yet.</p>';
+            }
 
-                $detail = $item['detail'] !== null && $item['detail'] !== ''
-                    ? '<p style="margin:4px 0 0;color:#4b5563;font-size:13px;line-height:1.5;">'.e($item['detail']).'</p>'
-                    : '';
+            return implode('', array_map(function (array $item) use ($marker, $colour): string {
+                $badge = '';
+
+                if ($item['area'] !== null && $item['area'] !== '') {
+                    $badge = sprintf(
+                        '<br><span style="display:inline-block;margin-top:5px;padding:1px 7px;border-radius:999px;background:#f3f0e7;color:#4b5563;font-size:11px;text-transform:uppercase;letter-spacing:.06em;">%s</span>',
+                        e($item['area']),
+                    );
+                }
+
+                $detail = '';
+
+                if ($item['detail'] !== null && $item['detail'] !== '') {
+                    $detail = '<p style="margin:5px 0 0;color:#4b5563;font-size:13px;line-height:1.5;">'.e($item['detail']).'</p>';
+                }
 
                 return sprintf(
-                    '<li style="margin:0 0 10px;padding-left:4px;">%s<span style="color:%s;font-weight:600;">%s</span> <span style="color:#111827;font-weight:600;">%s</span>%s%s</li>',
-                    $marker,
+                    '<li style="margin:0 0 13px;padding-left:4px;"><span style="color:%s;font-weight:700;">%s</span> <span style="color:#111827;font-weight:600;">%s</span>%s%s</li>',
                     $colour,
-                    $area === '' ? '' : ' ',
+                    $marker,
                     e($item['title']),
-                    $area,
+                    $badge,
                     $detail,
                 );
             }, $items));
+        };
 
+        $doneList = $rows($payload['done'], '✓', '#0f7b4f');
+        $progressList = $rows($payload['in_progress'], '◐', '#b45309');
         $generated = e($payload['generated_at']);
+        $heading = e($this->heading());
+        $doneCount = (int) $payload['counts']['done'];
+        $progressCount = (int) $payload['counts']['in_progress'];
+        $totalCount = (int) $payload['counts']['total'];
 
         return <<<HTML
 <!doctype html>
@@ -194,19 +207,19 @@ class ProjectStatusReportService
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;background:#ffffff;border:1px solid #e7e2d5;border-radius:16px;overflow:hidden;">
         <tr><td style="background:#14261d;padding:24px 28px;">
           <p style="margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c9a227;">Project status report</p>
-          <h1 style="margin:8px 0 0;font-size:26px;line-height:1.25;color:#f7f4ec;font-weight:600;">{$this->heading()}</h1>
+          <h1 style="margin:8px 0 0;font-size:26px;line-height:1.25;color:#f7f4ec;font-weight:600;">{$heading}</h1>
         </td></tr>
         <tr><td style="padding:24px 28px 8px;">
-          <p style="margin:0 0 4px;font-size:13px;color:#6b7280;">{$payload['counts']['done']} completed · {$payload['counts']['in_progress']} in progress · {$payload['counts']['total']} total</p>
+          <p style="margin:0 0 4px;font-size:13px;color:#6b7280;">{$doneCount} completed · {$progressCount} in progress · {$totalCount} total</p>
           <p style="margin:0;font-size:12px;color:#9ca3af;">Generated {$generated}</p>
         </td></tr>
         <tr><td style="padding:16px 28px 4px;">
           <h2 style="margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#14261d;font-weight:600;">Done</h2>
-          <ul style="margin:0;padding:0 0 0 18px;">{$rows($payload['done'], '✓', '#0f7b4f')}</ul>
+          <ul style="margin:0;padding:0 0 0 18px;">{$doneList}</ul>
         </td></tr>
         <tr><td style="padding:16px 28px 24px;">
           <h2 style="margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#14261d;font-weight:600;">In progress</h2>
-          <ul style="margin:0;padding:0 0 0 18px;">{$rows($payload['in_progress'], '◐', '#b45309')}</ul>
+          <ul style="margin:0;padding:0 0 0 18px;">{$progressList}</ul>
         </td></tr>
         <tr><td style="background:#f9f7f1;border-top:1px solid #e7e2d5;padding:16px 28px;">
           <p style="margin:0;font-size:12px;color:#6b7280;">Sent from the AliAuction.ca project office. Reply to your project contact with corrections or additions.</p>
