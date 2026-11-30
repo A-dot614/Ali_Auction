@@ -1,0 +1,16 @@
+
+> frontend@0.0.0 dev
+> vite --host 0.0.0.0 --port 5173
+
+
+  VITE v8.3.8  ready in 2873 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.100.196:5173/  wlp6s0
+  ➜  Network: http://172.25.0.1:5173/       br-65482da21906
+  ➜  Network: http://172.19.0.1:5173/       br-7cc63a8c9cc7
+  ➜  Network: http://172.17.0.1:5173/       docker0
+  ➜  Network: http://172.23.0.1:5173/       br-05d0377ab828
+  ➜  Network: http://172.21.0.1:5173/       br-9edb83e3bb26
+  ➜  Network: http://172.26.0.1:5173/       br-b5110f481baf
+Killed

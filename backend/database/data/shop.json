@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "archival-coin-capsules-25",
+    "title": "Archival Coin Capsules \u2014 Pack of 25",
+    "category": "coin",
+    "price": 1299,
+    "compare": 1899
+  },
+  {
+    "slug": "premium-card-sleeves-100",
+    "title": "Premium Card Sleeves \u2014 100 Pack",
+    "category": "card",
+    "price": 899,
+    "compare": 1299
+  },
+  {
+    "slug": "museum-glass-display-frame",
+    "title": "Museum Glass Display Frame \u2014 8\u00d710",
+    "category": "frame",
+    "price": 3499,
+    "compare": 4900
+  },
+  {
+    "slug": "leather-camera-strap",
+    "title": "Full-Grain Leather Camera Strap",
+    "category": "strap",
+    "price": 4900,
+    "compare": 6500
+  },
+  {
+    "slug": "jewellery-presentation-box",
+    "title": "Jewellery Presentation Box \u2014 Velvet",
+    "category": "box",
+    "price": 1899,
+    "compare": null
+  },
+  {
+    "slug": "canadian-auction-catalogue",
+    "title": "AliAuction Collector's Catalogue 2026",
+    "category": "book",
+    "price": 1500,
+    "compare": null
+  },
+  {
+    "slug": "uv-protective-art-sleeve",
+    "title": "UV-Protective Art Sleeve \u2014 A2",
+    "category": "sleeve",
+    "price": 990,
+    "compare": 1400
+  },
+  {
+    "slug": "collector-shipping-kit",
+    "title": "Collector Shipping Kit \u2014 Boxes and Padding",
+    "category": "kit",
+    "price": 2400,
+    "compare": 3200
+  }
+]

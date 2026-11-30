@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# PLACEHOLDER ONLY. Replace with the owner-approved production origin during
+# an authorized release. No production domain is pre-approved in this repository.
+Sitemap: https://app.example.test/sitemap.xml

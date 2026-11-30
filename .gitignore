@@ -1,0 +1,37 @@
+# Environment / secrets — NEVER commit
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+mobile/.env
+
+# Dependencies
+**/node_modules/
+**/vendor/
+**/.pub-cache/
+
+# Build output
+frontend/dist/
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+
+# Framework caches
+backend/storage/*.key
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*.php
+**/.phpunit.result.cache
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

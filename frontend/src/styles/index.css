@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Ember Orange — primary brand action colour. */
+  --color-brand-50: #fff4ed;
+  --color-brand-100: #ffe6d5;
+  --color-brand-200: #fcc9a8;
+  --color-brand-300: #fa9f6e;
+  --color-brand-400: #f97316;
+  --color-brand-500: #ea580c;
+  --color-brand-600: #d9480f;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+
+  /* Obsidian Black — for editorial panels, dark cards, and the header rail. */
+  --color-ink-700: #27272a;
+  --color-ink-800: #161618;
+  --color-ink-900: #0b0b0c;
+
+  /* Sunburst Yellow — the bright accent that marks auctions, prices, and CTAs. */
+  --color-brass-50: #fefce8;
+  --color-brass-100: #fef9c3;
+  --color-brass-200: #fef08a;
+  --color-brass-300: #fde047;
+  --color-brass-400: #facc15;
+  --color-brass-500: #eab308;
+  --color-brass-600: #ca8a04;
+  --color-brass-700: #a16207;
+
+  /* Warm Ivory — crisp warm neutrals that frame orange, yellow, and black. */
+  --color-cream-50: #fffcf5;
+  --color-cream-100: #fff7e6;
+  --color-cream-200: #f5e8cc;
+  --color-cream-300: #e8d4ac;
+
+  --shadow-card: 0 1px 2px rgb(11 11 12 / 0.05), 0 12px 32px -18px rgb(11 11 12 / 0.24);
+  --shadow-lift: 0 2px 4px rgb(11 11 12 / 0.06), 0 28px 56px -28px rgb(11 11 12 / 0.34);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-900 antialiased;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: clip;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgb(250 204 21 / 0.11), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgb(249 115 22 / 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-brass-200 text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brass-500;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em];
+  }
+
+  /* Black page banner used at the top of catalog and content pages. */
+  .page-hero {
+    @apply relative overflow-hidden rounded-[26px] border border-ink-800 text-cream-50;
+    background-color: #0b0b0c;
+    background-image:
+      radial-gradient(95% 95% at 100% 0%, rgb(249 115 22 / 0.16), transparent 52%),
+      radial-gradient(80% 80% at 0% 0%, rgb(250 204 21 / 0.09), transparent 50%);
+    box-shadow: inset 0 1px 0 rgb(250 204 21 / 0.55);
+  }
+
+  /* Elevated paper card used by listings, panels and dashboard sections. */
+  .surface {
+    @apply rounded-2xl border border-cream-200 bg-white shadow-[var(--shadow-card)];
+  }
+
+  .surface-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-brass-200 hover:shadow-[var(--shadow-lift)];
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-gold,
+  .btn-ink,
+  .btn-outline,
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-[0_10px_24px_-12px_rgb(217_72_15/0.75)] hover:bg-brand-700;
+  }
+
+  .btn-gold {
+    @apply bg-brass-400 text-ink-900 shadow-[0_10px_24px_-12px_rgb(202_138_4/0.7)] hover:bg-brass-300;
+  }
+
+  .btn-ink {
+    @apply bg-ink-900 text-cream-50 hover:bg-ink-800;
+  }
+
+  .btn-outline {
+    @apply border border-cream-300 bg-white/70 text-ink-800 hover:border-brand-300 hover:text-brand-700;
+  }
+
+  .btn-ghost {
+    @apply text-ink-700 hover:bg-cream-100;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cream-200 bg-white/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 backdrop-blur;
+  }
+
+  .chip-gold {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-brass-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-900;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-cream-300 bg-white px-3.5 text-sm text-ink-900 shadow-[var(--shadow-inset)] transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+  }
+
+  .price {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* Thin gold rule with a diamond marker — the house signature. */
+  .rule-gold {
+    @apply relative h-px w-full bg-gradient-to-r from-transparent via-brass-300 to-transparent;
+  }
+
+  .link-quiet {
+    @apply text-sm font-medium text-ink-700/70 transition hover:text-brand-700;
+  }
+
+  .media-frame {
+    @apply relative overflow-hidden bg-cream-100;
+  }
+
+  .media-frame::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-ink-900/5;
+  }
+
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabnums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

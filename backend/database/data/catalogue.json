@@ -1,0 +1,258 @@
+{
+  "categories": [
+    { "slug": "antiques-vintage", "name": "Antiques & Vintage", "accent": "#8a5a2b", "paper": "#f6f1e6" },
+    { "slug": "art-prints", "name": "Art & Prints", "accent": "#2f5d8a", "paper": "#eef2f7" },
+    { "slug": "automotive", "name": "Automotive", "accent": "#8a2f2f", "paper": "#f5eeea" },
+    { "slug": "collectibles-coins", "name": "Collectibles & Coins", "accent": "#8a6d1f", "paper": "#f8f4e4" },
+    { "slug": "electronics", "name": "Electronics", "accent": "#2f6b5a", "paper": "#eaf3f0" },
+    { "slug": "fashion-jewellery", "name": "Fashion & Jewellery", "accent": "#7a2f52", "paper": "#f7edf2" },
+    { "slug": "home-garden", "name": "Home & Garden", "accent": "#4a6b2f", "paper": "#f0f4e9" },
+    { "slug": "sports-cards", "name": "Sports Cards & Collectibles", "accent": "#1f4f8a", "paper": "#eaf0f8" },
+    { "slug": "sports-memorabilia", "name": "Sports Memorabilia", "accent": "#2f4a6b", "paper": "#edf1f6" },
+    { "slug": "cameras-photo", "name": "Cameras & Photo", "accent": "#3f3f46", "paper": "#f1f1f2" },
+    { "slug": "toys-games", "name": "Toys & Games", "accent": "#a35a1f", "paper": "#faf1e6" },
+    { "slug": "tools-hardware", "name": "Tools & Hardware", "accent": "#5a4a2f", "paper": "#f4f1ea" }
+  ],
+  "lots": [
+    {
+      "slug": "1911-canadian-silver-dollar",
+      "title": "1911 Canadian Silver Dollar — The Emperor of Canadian Coins",
+      "cat": "collectibles-coins",
+      "condition": "very_good",
+      "city": "Toronto", "prov": "ON", "start": 2500, "reserve": 6000, "ends_h": 3, "bids": 14,
+      "desc": "The undisputed rarity of Canadian numismatics. This 1911 silver dollar is offered from a long-held Ontario collection with original cabinet toning and a clean, problem-free surface. Accompanied by a certificate of authenticity and a documented provenance file. Serious bidders only; escrow handling is available on request."
+    },
+    {
+      "slug": "1967-centennial-coin-proof-set",
+      "title": "1967 Canadian Centennial Proof-Like Set in Original Packaging",
+      "cat": "collectibles-coins",
+      "condition": "excellent",
+      "city": "Ottawa", "prov": "ON", "start": 45, "reserve": null, "ends_h": 9, "bids": 6,
+      "desc": "Complete six-coin 1967 Centennial set with the wildlife reverse designs, still sealed in the original Royal Canadian Mint holder. Coins remain brilliant with frosty devices. A tidy entry point for new collectors of Canadian decimal coinage."
+    },
+    {
+      "slug": "1898-victorian-large-cent",
+      "title": "1898 Victorian Large Cent — Key Date, AU Details",
+      "cat": "collectibles-coins",
+      "condition": "good",
+      "city": "Halifax", "prov": "NS", "start": 120, "reserve": 300, "ends_h": 22, "bids": 9,
+      "desc": "A strong example of the 1898 Victorian large cent with sharp legends and honest chocolate-brown surfaces. One of the tougher dates in the series and a frequent gap-filler for registry sets."
+    },
+    {
+      "slug": "1979-opee-chee-gretzky-18",
+      "title": "1979-80 O-Pee-Chee Wayne Gretzky #18 — PSA 7",
+      "cat": "sports-cards",
+      "condition": "excellent",
+      "city": "Edmonton", "prov": "AB", "start": 900, "reserve": 1800, "ends_h": 1, "bids": 21,
+      "desc": "The most important hockey card ever printed. This PSA 7 example has strong centring, vivid colour and four crisp corners. Housed in a fresh PSA holder with the certification number visible for verification. A cornerstone for any serious hockey collection."
+    },
+    {
+      "slug": "1986-fleer-jordan-57",
+      "title": "1986-87 Fleer Michael Jordan #57 Rookie Card",
+      "cat": "sports-cards",
+      "condition": "very_good",
+      "city": "Vancouver", "prov": "BC", "start": 1200, "reserve": 2500, "ends_h": 30, "bids": 17,
+      "desc": "The defining basketball rookie of the modern era. Sharp example with clean borders, excellent gloss and no visible creasing under raking light. Ships fully insured in a rigid, trackable parcel."
+    },
+    {
+      "slug": "vintage-topps-collection-240",
+      "title": "Vintage Topps Collection — 240 Cards, 1952 to 1979",
+      "cat": "sports-cards",
+      "condition": "good",
+      "city": "Hamilton", "prov": "ON", "start": 180, "reserve": null, "ends_h": 46, "bids": 11,
+      "desc": "A dealer's accumulation of 240 vintage Topps and O-Pee-Chee baseball and hockey cards, spanning three decades. Mixed grades with many stars present. Sold as a single lot; condition notes and a full inventory list are available on request."
+    },
+    {
+      "slug": "signed-team-canada-1972-jersey",
+      "title": "1972 Team Canada Summit Series Signed Jersey — Framed",
+      "cat": "sports-memorabilia",
+      "condition": "excellent",
+      "city": "Calgary", "prov": "AB", "start": 450, "reserve": 900, "ends_h": 5, "bids": 8,
+      "desc": "Replica Summit Series jersey signed in silver paint pen by members of the 1972 squad, professionally framed with a descriptive plaque. Includes a letter of authenticity from a Canadian memorabilia authenticator and UV-protective glazing."
+    },
+    {
+      "slug": "maple-leafs-game-used-stick",
+      "title": "Toronto Maple Leafs Game-Used Stick — Photo Matched",
+      "cat": "sports-memorabilia",
+      "condition": "good",
+      "city": "Toronto", "prov": "ON", "start": 220, "reserve": null, "ends_h": 14, "bids": 5,
+      "desc": "Composite game stick with clear tape residue, blade marks and a photo-matched shaft code from the 2019-20 season. Comes with a team-issued letter and a printed photo match reference."
+    },
+    {
+      "slug": "northern-ontario-landscape-oil",
+      "title": "Northern Ontario Landscape Oil on Board — Signed, 1948",
+      "cat": "art-prints",
+      "condition": "very_good",
+      "city": "Sudbury", "prov": "ON", "start": 340, "reserve": 700, "ends_h": 11, "bids": 7,
+      "desc": "A moody northern lake and pine study in the tradition of the Group of Seven, signed and dated 1948. Oil on board in the original carved frame. Minor frame wear consistent with age; the painting itself is clean with stable craquelure."
+    },
+    {
+      "slug": "limited-edition-serigraph-44",
+      "title": "Limited Edition Serigraph — 44/150, Pencil Signed",
+      "cat": "art-prints",
+      "condition": "excellent",
+      "city": "Montreal", "prov": "QC", "start": 95, "reserve": null, "ends_h": 26, "bids": 4,
+      "desc": "Bold mid-century serigraph in twelve colours, pencil signed and numbered 44/150. Full margins, never framed, stored flat in an acid-free portfolio. Ships rolled in a rigid tube."
+    },
+    {
+      "slug": "victorian-walnut-writing-desk",
+      "title": "Victorian Walnut Writing Desk with Leather Inset",
+      "cat": "antiques-vintage",
+      "condition": "good",
+      "city": "Kingston", "prov": "ON", "start": 280, "reserve": 550, "ends_h": 19, "bids": 6,
+      "desc": "Solid walnut pedestal desk with hand-cut dovetails, a tooled leather writing surface and two deep drawers with brass pulls. Circa 1880. Structurally sound with honest patina and one small veneer chip at the rear left foot."
+    },
+    {
+      "slug": "art-deco-brass-lamp",
+      "title": "1920s Brass Art Deco Table Lamp — Rewired",
+      "cat": "antiques-vintage",
+      "condition": "excellent",
+      "city": "Winnipeg", "prov": "MB", "start": 85, "reserve": null, "ends_h": 7, "bids": 12,
+      "desc": "Stepped brass base with the original milk glass shade, professionally rewired with new cloth cord and a certified socket. Warm, even light and a beautiful aged finish with no dents."
+    },
+    {
+      "slug": "1967-mustang-project",
+      "title": "1967 Ford Mustang Coupe — Restoration Project, 289 V8",
+      "cat": "automotive",
+      "condition": "fair",
+      "city": "Regina", "prov": "SK", "start": 4500, "reserve": 9000, "ends_h": 34, "bids": 13,
+      "desc": "Solid Saskatchewan car with a 289 V8 and C4 automatic. Runs and drives, brakes need attention. Original sheet metal with older respray, floors and frame rails inspected and photographed. Clear registration, sold with bill of sale. Inspection welcome by appointment."
+    },
+    {
+      "slug": "2012-harley-sportster-883",
+      "title": "2012 Harley-Davidson Sportster 883 — 18,400 km",
+      "cat": "automotive",
+      "condition": "very_good",
+      "city": "Kelowna", "prov": "BC", "start": 3800, "reserve": 6500, "ends_h": 52, "bids": 10,
+      "desc": "Low-kilometre Sportster in Vivid Black with a fresh service, new battery and tires at 80 percent. Clean BC title, no liens, two keys and the original owner's manual included."
+    },
+    {
+      "slug": "marantz-2270-receiver",
+      "title": "Marantz 2270 Stereophonic Receiver — Serviced",
+      "cat": "electronics",
+      "condition": "excellent",
+      "city": "Victoria", "prov": "BC", "start": 420, "reserve": 750, "ends_h": 2, "bids": 16,
+      "desc": "The benchmark of 1970s solid-state amplification. Fully serviced with recapped power supply, new relay and a professional alignment. All lamps working, faceplate near flawless, wood case included."
+    },
+    {
+      "slug": "sony-walkman-wm2-boxed",
+      "title": "Sony Walkman WM-2 — Boxed with Original Accessories",
+      "cat": "electronics",
+      "condition": "very_good",
+      "city": "Toronto", "prov": "ON", "start": 65, "reserve": null, "ends_h": 17, "bids": 9,
+      "desc": "First-generation WM-2 in working order with new belts, clean heads and a tested motor. Includes the original box, manual, strap and headphones. A display-ready piece of portable audio history."
+    },
+    {
+      "slug": "omega-seamaster-automatic-1962",
+      "title": "Omega Seamaster Automatic — 1962, Serviced",
+      "cat": "fashion-jewellery",
+      "condition": "very_good",
+      "city": "Montreal", "prov": "QC", "start": 650, "reserve": 1200, "ends_h": 6, "bids": 15,
+      "desc": "Ref. 14760 with a calibre 562 automatic, recently serviced and running within spec. Original dial with even patina, signed crown and correct sword hands. Fitted to a new leather strap; the original buckle is included."
+    },
+    {
+      "slug": "14k-maple-leaf-pendant",
+      "title": "14K Yellow Gold Maple Leaf Pendant — 6.2 g",
+      "cat": "fashion-jewellery",
+      "condition": "excellent",
+      "city": "Ottawa", "prov": "ON", "start": 110, "reserve": null, "ends_h": 12, "bids": 8,
+      "desc": "Canadian-made 14 karat pendant with a diamond-cut leaf texture and a bright polish. Stamped 14K, tested and weighed at 6.2 grams. Ready to wear on a chain of your choosing."
+    },
+    {
+      "slug": "danish-teak-sideboard",
+      "title": "Danish Teak Sideboard — 1960s, Restored",
+      "cat": "home-garden",
+      "condition": "excellent",
+      "city": "Toronto", "prov": "ON", "start": 380, "reserve": 700, "ends_h": 24, "bids": 7,
+      "desc": "Six-foot teak sideboard with sliding doors, adjustable shelving and tapered legs. Freshly oiled and restored; no veneer loss. Local pickup in Toronto preferred, delivery available within the GTA at cost."
+    },
+    {
+      "slug": "stoneware-vase-trio",
+      "title": "Hand-Thrown Stoneware Vase Trio — Signed Studio Pottery",
+      "cat": "home-garden",
+      "condition": "excellent",
+      "city": "Guelph", "prov": "ON", "start": 40, "reserve": null, "ends_h": 28, "bids": 5,
+      "desc": "Three wheel-thrown vases in a satin celadon glaze, each signed by the potter. Watertight and food-safe, with subtle throwing rings and a soft matte finish."
+    },
+    {
+      "slug": "leica-m3-double-stroke",
+      "title": "Leica M3 Double Stroke Body — Recently CLA'd",
+      "cat": "cameras-photo",
+      "condition": "very_good",
+      "city": "Vancouver", "prov": "BC", "start": 800, "reserve": 1600, "ends_h": 41, "bids": 18,
+      "desc": "Classic M3 with a bright, clean rangefinder patch and a smooth shutter after a recent CLA. Vulcanite intact, minor brassing at the strap lugs. Includes body cap and a fresh light seal kit."
+    },
+    {
+      "slug": "rolleiflex-35f-outfit",
+      "title": "Rolleiflex 3.5F TLR Outfit with Case and Filters",
+      "cat": "cameras-photo",
+      "condition": "good",
+      "city": "Saskatoon", "prov": "SK", "start": 350, "reserve": 700, "ends_h": 15, "bids": 6,
+      "desc": "Working 3.5F with the Planar taking lens, clean glass and accurate focus. Comes with the ever-ready leather case, a set of Bay II filters and a Rolleinar close-up attachment."
+    },
+    {
+      "slug": "vintage-meccano-set-7",
+      "title": "Vintage Meccano Outfit No. 7 — Complete in Wooden Case",
+      "cat": "toys-games",
+      "condition": "good",
+      "city": "London", "prov": "ON", "start": 75, "reserve": null, "ends_h": 8, "bids": 10,
+      "desc": "A remarkably complete 1950s Meccano set with the original oak case, manual and most of the brass and steel parts. A nostalgic centrepiece for collectors of construction toys."
+    },
+    {
+      "slug": "corgi-diecast-collection-26",
+      "title": "Corgi Diecast Collection — 26 Boxed Models",
+      "cat": "toys-games",
+      "condition": "very_good",
+      "city": "Ottawa", "prov": "ON", "start": 90, "reserve": 200, "ends_h": 33, "bids": 7,
+      "desc": "Twenty-six boxed Corgi and Dinky models from the 1960s and 70s, including several Canadian-market releases. Boxes show light shelf wear; models themselves are excellent."
+    },
+    {
+      "slug": "stanley-no4-bench-plane",
+      "title": "Stanley No. 4 Bench Plane — Type 11, Tuned",
+      "cat": "tools-hardware",
+      "condition": "good",
+      "city": "Peterborough", "prov": "ON", "start": 55, "reserve": null, "ends_h": 4, "bids": 11,
+      "desc": "Pre-war Type 11 smoother with a flattened sole, sharpened iron and a fresh tote finish. A genuine user plane that takes a whisper-thin shaving."
+    },
+    {
+      "slug": "machinist-tool-chest",
+      "title": "Machinist's Tool Chest with Vintage Hand Tools",
+      "cat": "tools-hardware",
+      "condition": "fair",
+      "city": "Windsor", "prov": "ON", "start": 130, "reserve": null, "ends_h": 38, "bids": 6,
+      "desc": "Oak seven-drawer machinist chest with felt-lined drawers, plus an assortment of vintage calipers, squares, files and gauges. Honest working condition with a beautiful workshop patina."
+    },
+    {
+      "slug": "hudsons-bay-point-blanket",
+      "title": "Hudson's Bay Point Blanket — Four Point, 1930s",
+      "cat": "antiques-vintage",
+      "condition": "good",
+      "city": "Thunder Bay", "prov": "ON", "start": 140, "reserve": 300, "ends_h": 21, "bids": 9,
+      "desc": "Genuine four-point HBC blanket in the classic white with indigo stripes. Soft, heavy wool with two small historic repairs and a clean label. A quintessential piece of Canadian material culture."
+    },
+    {
+      "slug": "plains-cree-beaded-pouch",
+      "title": "Hand-Beaded Hide Pouch — Plains Cree Style",
+      "cat": "art-prints",
+      "condition": "very_good",
+      "city": "Saskatoon", "prov": "SK", "start": 160, "reserve": 350, "ends_h": 49, "bids": 5,
+      "desc": "Finely worked floral beadwork on smoked hide with a brain-tanned flap and sinew stitching. Purchased directly from the artist in the 1980s; documented provenance provided to the winning bidder."
+    },
+    {
+      "slug": "nintendo-game-boy-cib",
+      "title": "Nintendo Game Boy — Complete in Box, Tested",
+      "cat": "electronics",
+      "condition": "very_good",
+      "city": "Mississauga", "prov": "ON", "start": 95, "reserve": null, "ends_h": 13, "bids": 14,
+      "desc": "Original DMG-01 Game Boy in the rare Canadian bilingual box with inserts, manual and a tested copy of Tetris. Screen has no dead pixels; shell shows only light handling."
+    },
+    {
+      "slug": "quebec-pine-blanket-box",
+      "title": "Antique Quebec Pine Blanket Box — Early 19th Century",
+      "cat": "antiques-vintage",
+      "condition": "good",
+      "city": "Quebec City", "prov": "QC", "start": 210, "reserve": 450, "ends_h": 58, "bids": 6,
+      "desc": "Hand-cut dovetailed pine blanket box with a breadboard lid and original wrought-iron strap hinges. Deep honey patina, structurally sound and ready for daily use."
+    }
+  ]
+}

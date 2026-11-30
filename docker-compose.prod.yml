@@ -1,0 +1,265 @@
+# Production topology. Never run `docker compose down -v` without a verified backup.
+# Build the SPA first: cd frontend && npm ci && npm run build
+#
+# Hardening notes (INFRA-02/03/07/08):
+# - cap_drop: ALL is applied to application services only. nginx keeps
+#   NET_BIND_SERVICE because its master process binds port 80 in-container.
+#   postgres/redis keep their native entrypoint capabilities.
+# - Redis password is still passed via --requirepass on the command line.
+#   This remains a documented limitation (INFRA-03); no credential is rotated.
+# - TLS terminates at an upstream proxy. No certificate mounts or domain
+#   names are configured in this file.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-app-environment: &app-environment
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY:?APP_KEY is required}
+  APP_URL: ${APP_URL:?APP_URL is required}
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  LOG_STDERR_FORMATTER: ${LOG_STDERR_FORMATTER:-}
+  # INFRA-05: empty by default. Laravel proxy-trust wiring and spoof tests are
+  # implemented; the release checklist must verify owner-supplied proxy CIDRs.
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+  APP_PREVIOUS_KEYS: ${APP_PREVIOUS_KEYS:-}
+  APP_MAINTENANCE_DRIVER: ${APP_MAINTENANCE_DRIVER:-file}
+  APP_LOCALE: ${APP_LOCALE:-en}
+  APP_FALLBACK_LOCALE: ${APP_FALLBACK_LOCALE:-en}
+  BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-12}
+  SESSION_DOMAIN: ${SESSION_DOMAIN:-}
+  SESSION_ENCRYPT: ${SESSION_ENCRYPT:-false}
+  MFA_ENABLED: ${MFA_ENABLED:-false}
+  MFA_ENFORCED_ROLES: ${MFA_ENFORCED_ROLES:-}
+  DB_CONNECTION: pgsql
+  DB_HOST: db
+  DB_PORT: 5432
+  DB_DATABASE: ${DB_DATABASE:-aliauction}
+  DB_USERNAME: ${DB_USERNAME:-aliauction}
+  DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+  # The bundled postgres service has no server-side TLS certificate/config.
+  # Managed/external DB deployments MUST override this to "require" in their
+  # own env file and supply the CA/client certificates.
+  DB_SSLMODE: ${DB_SSLMODE:-disable}
+  REDIS_CLIENT: phpredis
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+  QUEUE_CONNECTION: redis
+  CACHE_STORE: redis
+  SESSION_DRIVER: redis
+  SESSION_SECURE_COOKIE: "true"
+  FILESYSTEM_DISK: public
+  MAIL_MAILER: ${MAIL_MAILER:-smtp}
+  MAIL_HOST: ${MAIL_HOST:-}
+  MAIL_PORT: ${MAIL_PORT:-587}
+  MAIL_USERNAME: ${MAIL_USERNAME:-}
+  MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+  MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@example.test}
+  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS is required}
+  SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-}
+  SANCTUM_TOKEN_PREFIX: aliauction_
+  SANCTUM_TOKEN_EXPIRATION_MINUTES: ${SANCTUM_TOKEN_EXPIRATION_MINUTES:-1440}
+  PAYMENT_GATEWAY: ${PAYMENT_GATEWAY:-unconfigured}
+  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+  STRIPE_CONNECT_CLIENT_ID: ${STRIPE_CONNECT_CLIENT_ID:-}
+
+x-app-common: &app-common
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.prod
+  restart: unless-stopped
+  init: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  logging: *default-logging
+  deploy:
+    resources:
+      limits:
+        cpus: "1.0"
+        memory: 512M
+      reservations:
+        cpus: "0.25"
+        memory: 128M
+  environment: *app-environment
+  volumes:
+    - app_storage:/var/www/html/storage
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  networks:
+    - aliauction
+
+services:
+  db:
+    image: postgres:16-alpine
+    # Stable name for pg_dump/pg_restore helpers; override with DB_CONTAINER.
+    container_name: ${DB_CONTAINER_NAME:-aliauction-prod-db}
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    # No cap_drop: ALL here; the postgres entrypoint needs its built-in
+    # privilege-dropping behaviour (chown/setuid) to initialise the data dir.
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+        reservations:
+          cpus: "0.5"
+          memory: 256M
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-aliauction}
+      POSTGRES_USER: ${DB_USERNAME:-aliauction}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-aliauction} -d ${DB_DATABASE:-aliauction}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    stop_grace_period: 30s
+    networks:
+      - aliauction
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    # No cap_drop: ALL here; keep the official image entrypoint unchanged.
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+    environment:
+      # The healthcheck runs inside the container, so it needs the password too.
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    # Known limitation (INFRA-03): --requirepass exposes the password in the
+    # host process list. Prefer an ACL/config file before internet exposure.
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD is required}"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aliauction
+
+  app:
+    <<: *app-common
+    container_name: aliauction-prod-app
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[p]hp-fpm' >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: aliauction-prod-web
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # nginx master binds port 80 inside the container; root without this
+    # capability cannot bind a privileged port.
+    cap_add:
+      - NET_BIND_SERVICE
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+    ports:
+      - "${WEB_PORT:-80}:80"
+    volumes:
+      - app_storage:/var/www/html/storage:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    # nginx:1.27-alpine ships BusyBox wget. /healthz is nginx-only; /up is
+    # proxied to PHP-FPM/Laravel, so both must answer before web is healthy.
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz && wget -q -O /dev/null http://127.0.0.1/up || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    networks:
+      - aliauction
+
+  queue:
+    <<: *app-common
+    container_name: aliauction-prod-queue
+    # INFRA-08: bounded worker lifetime and PHP memory to allow graceful drain.
+    command: ["php", "artisan", "queue:work", "--tries=3", "--backoff=5", "--sleep=3", "--max-jobs=1000", "--memory-limit=256M"]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 384M
+        reservations:
+          cpus: "0.1"
+          memory: 128M
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[a]rtisan queue:work' >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  scheduler:
+    <<: *app-common
+    container_name: aliauction-prod-scheduler
+    command: ["php", "artisan", "schedule:work"]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[a]rtisan schedule:work' >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  db_data:
+  redis_data:
+  app_storage:
+
+networks:
+  aliauction:
+    driver: bridge

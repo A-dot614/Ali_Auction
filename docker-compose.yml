@@ -1,0 +1,166 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: aliauction-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-aliauction}
+      POSTGRES_USER: ${DB_USERNAME:-aliauction}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # INFRA-01: development-only exposure is bound to loopback. The bundled
+    # default password (see ${DB_PASSWORD:-secret} below) is DEV ONLY and must
+    # never be used outside local development; no volume or data is changed.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-aliauction} -d ${DB_DATABASE:-aliauction}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aliauction
+
+  redis:
+    image: redis:7-alpine
+    container_name: aliauction-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    # INFRA-01: loopback-only; Redis has no password in dev.
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aliauction
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: aliauction-app
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-aliauction}
+      DB_USERNAME: ${DB_USERNAME:-aliauction}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      QUEUE_CONNECTION: redis
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      RUN_MIGRATIONS: "true"
+      RUN_SEEDERS: "${RUN_SEEDERS:-false}"
+    volumes:
+      - ./backend:/var/www/html
+      - app_vendor:/var/www/html/vendor
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - aliauction
+
+  queue:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: aliauction-queue
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-aliauction}
+      DB_USERNAME: ${DB_USERNAME:-aliauction}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      QUEUE_CONNECTION: redis
+      CACHE_STORE: redis
+    command: ["php", "artisan", "queue:work", "--tries=3", "--backoff=5"]
+    volumes:
+      - ./backend:/var/www/html
+      - app_vendor:/var/www/html/vendor
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - aliauction
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: aliauction-scheduler
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-aliauction}
+      DB_USERNAME: ${DB_USERNAME:-aliauction}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      QUEUE_CONNECTION: redis
+      CACHE_STORE: redis
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - ./backend:/var/www/html
+      - app_vendor:/var/www/html/vendor
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - aliauction
+
+  frontend:
+    image: node:22-alpine
+    container_name: aliauction-frontend
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - app
+    networks:
+      - aliauction
+
+volumes:
+  db_data:
+  redis_data:
+  app_vendor:
+  frontend_node_modules:
+
+networks:
+  aliauction:
+    driver: bridge

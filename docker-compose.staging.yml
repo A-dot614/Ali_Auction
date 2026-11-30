@@ -1,0 +1,59 @@
+# Staging topology: thin override layered on top of docker-compose.prod.yml.
+# Never use production credentials or volumes with this file.
+#
+# Usage:
+#   cp .env.staging.example .env.staging   # fill placeholders; do not commit
+#   docker compose --env-file .env.staging \
+#     -f docker-compose.prod.yml -f docker-compose.staging.yml config -q
+#
+# All volumes, the network, container names and the host port are isolated
+# from production. No volumes are ever removed by these configurations.
+# Container hardening, log rotation, resource limits and the dual /healthz +
+# /up web check are inherited from docker-compose.prod.yml; do not weaken them
+# here. TRUSTED_PROXIES stays empty in the example env until owner CIDRs are
+# supplied and backend wiring is verified by the release checklist.
+
+x-staging-environment: &staging-environment
+  APP_ENV: staging
+  APP_DEBUG: "false"
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: ${STAGING_LOG_LEVEL:-warning}
+  # Staging commonly runs over plain HTTP on a non-default host port.
+  SESSION_SECURE_COOKIE: ${STAGING_SESSION_SECURE_COOKIE:-false}
+
+services:
+  db:
+    container_name: ${STAGING_DB_CONTAINER:-aliauction-staging-db}
+
+  redis:
+    container_name: ${STAGING_REDIS_CONTAINER:-aliauction-staging-redis}
+
+  app:
+    container_name: ${STAGING_APP_CONTAINER:-aliauction-staging-app}
+    environment: *staging-environment
+
+  web:
+    container_name: ${STAGING_WEB_CONTAINER:-aliauction-staging-web}
+    # Replace (not append to) the production port mapping.
+    ports: !override
+      - "${STAGING_WEB_PORT:-8080}:80"
+
+  queue:
+    container_name: ${STAGING_QUEUE_CONTAINER:-aliauction-staging-queue}
+    environment: *staging-environment
+
+  scheduler:
+    container_name: ${STAGING_SCHEDULER_CONTAINER:-aliauction-staging-scheduler}
+    environment: *staging-environment
+
+volumes:
+  db_data:
+    name: ${STAGING_DB_VOLUME:-aliauction-staging-db-data}
+  redis_data:
+    name: ${STAGING_REDIS_VOLUME:-aliauction-staging-redis-data}
+  app_storage:
+    name: ${STAGING_STORAGE_VOLUME:-aliauction-staging-app-storage}
+
+networks:
+  aliauction:
+    name: ${STAGING_NETWORK:-aliauction-staging}

@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Listing;
+use App\Models\ListingImage;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<ListingImage>
+ */
+class ListingImageFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'listing_id' => Listing::factory(),
+            'path' => 'listings/'.fake()->uuid().'.jpg',
+            'alt_text' => fake()->optional()->sentence(3),
+            'mime_type' => 'image/jpeg',
+            'size_bytes' => fake()->numberBetween(10000, 500000),
+            'sort_order' => 0,
+        ];
+    }
+}

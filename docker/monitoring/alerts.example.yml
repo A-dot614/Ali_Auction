@@ -1,0 +1,151 @@
+# Example operational alert definitions only.
+#
+# This file intentionally contains NO endpoints, hostnames, credentials,
+# webhook URLs, account IDs or domains. It is a template for an owner-provided
+# monitoring system, not a deployable configuration.
+#
+# OBS-01 / INFRA-13 BLOCKER: no alert destination is configured or tested in
+# this repository. Every alert below has destination "NOT CONFIGURED". The
+# owner must select, configure and test a delivery destination before beta.
+#
+# INFRA-05: Laravel proxy-trust wiring and spoof-protection tests are
+# implemented, but TRUSTED_PROXIES is empty in the env templates. The release
+# checklist must verify owner-supplied CIDRs; otherwise forwarded client IPs
+# and rate limits will be wrong and these signals may be unreliable.
+
+version: 1
+status: example_only
+destination:
+  configured: false
+  note: "DESTINATION NOT CONFIGURED - owner must supply and test an alert destination before beta."
+defaults:
+  severity: warning
+  owner: "<owner-placeholder>"
+  for: 5m
+  destination: "NOT CONFIGURED"
+notes:
+  - "Thresholds are examples requiring owner approval; no performance target is approved by this file."
+  - "Signals are named generically; map them to your own metrics/logs without adding credentials here."
+  - "Payment reconciliation drift is a signal to investigate, not proof of a financial discrepancy."
+  - "Backup completion and failure alerts require an owner-configured backup job result feed."
+
+alerts:
+  - id: app_5xx_rate
+    name: Application 5xx rate
+    severity: critical
+    condition: "HTTP 5xx responses exceed 2% of requests over 5 minutes"
+    signal: "<reverse-proxy-or-app-metrics>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: api_p95_latency
+    name: API p95 latency
+    severity: warning
+    condition: "p95 latency for API v1 requests exceeds owner-approved threshold for 5 minutes"
+    signal: "<api-metrics>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: database_down
+    name: PostgreSQL unavailable
+    severity: critical
+    condition: "database healthcheck fails for 3 consecutive intervals"
+    signal: "<container-health-or-db-probe>"
+    owner: "<db-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: redis_down
+    name: Redis unavailable
+    severity: critical
+    condition: "Redis healthcheck fails for 3 consecutive intervals"
+    signal: "<container-health-or-cache-probe>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: queue_depth
+    name: Queue backlog
+    severity: warning
+    condition: "pending queue depth exceeds owner-approved limit for 10 minutes"
+    signal: "<queue-metrics>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: failed_jobs
+    name: Failed queue jobs
+    severity: warning
+    condition: "new failed job count exceeds 0 in a 15 minute window"
+    signal: "<queue-or-application-logs>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: scheduler_heartbeat
+    name: Scheduler heartbeat missing
+    severity: critical
+    condition: "no successful scheduler heartbeat recorded within owner-approved interval"
+    signal: "<scheduler-metrics-or-logs>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: payment_reconciliation_drift
+    name: Payment reconciliation drift
+    severity: critical
+    condition: "payments:reconcile reports unresolved discrepancies"
+    signal: "<reconciliation-job-result>"
+    owner: "<finance-ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: webhook_failures
+    name: Payment webhook failures
+    severity: critical
+    condition: "failed or unmatched payment webhook events exceed 0 in 15 minutes"
+    signal: "<webhook-logs-or-metrics>"
+    owner: "<payments-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: email_delivery_failures
+    name: Email delivery failures
+    severity: warning
+    condition: "hard-bounce or provider rejection rate exceeds owner-approved threshold"
+    signal: "<mail-provider-or-app-logs>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: disk_usage
+    name: Disk usage high
+    severity: warning
+    condition: "filesystem usage exceeds 85% for 10 minutes"
+    signal: "<host-or-volume-metrics>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: memory_usage
+    name: Memory usage high
+    severity: warning
+    condition: "container or host memory usage exceeds owner-approved threshold for 10 minutes"
+    signal: "<host-or-container-metrics>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: container_health
+    name: Container unhealthy
+    severity: critical
+    condition: "any production Compose service reports unhealthy for 3 consecutive checks"
+    signal: "<container-health>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: backup_completion
+    name: Backup completion missing
+    severity: critical
+    condition: "no successful backup artifact with a matching checksum within the expected interval"
+    signal: "<backup-job-result-or-artifact-metadata>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"
+
+  - id: backup_failure
+    name: Backup job failure
+    severity: critical
+    condition: "backup job exits nonzero or its gzip/checksum verification fails"
+    signal: "<backup-job-result>"
+    owner: "<ops-owner>"
+    destination: "NOT CONFIGURED"

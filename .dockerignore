@@ -1,0 +1,15 @@
+**/node_modules
+**/vendor
+**/.git
+**/.env
+**/.env.*
+!**/.env.example
+**/storage/*.key
+**/storage/logs/*
+**/bootstrap/cache/*.php
+**/*.sqlite
+**/.phpunit.result.cache
+**/.DS_Store
+docs
+mobile
+README.md

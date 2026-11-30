@@ -1,0 +1,39 @@
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AntiSnipingTest[22m [90m>[39m anti sniping is disabled by defau…   
+[39;1m  Failed asserting that false is true.[39;22m
+
+  at [32mtests/Feature/AntiSnipingTest.php[39m:[32m26[39m
+     22▕             $this->bidPayload(10000),
+     23▕         )->assertCreated();
+     24▕ 
+     25▕         $fresh = $auction->fresh();
+  ➜  26▕         $this->assertTrue($fresh->ends_at->equalTo($originalEndsAt));
+     27▕         $this->assertSame('active', $fresh->status);
+     28▕         $this->assertSame(0, (int) $fresh->extension_count);
+     29▕     }
+     30▕
+
+  [33m1   [39m[39;1mtests/Feature/AntiSnipingTest.php[39;22m:[39;1m26[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SecurityHardeningTest[22m [90m>[39m demo accounts cannot be see…   
+[39;1m  Failed asserting that exception of type "ParseError" matches expected exception "RuntimeException". Message was: "syntax error, unexpected variable "$this", expecting "function"" at
+/home/bilal/development/ALI_Auction/backend/database/seeders/DemoDataSeeder.php:241
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php:1005
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php:991
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php:932
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1086
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php:867
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1066
+/home/bilal/development/ALI_Auction/backend/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php:138
+/home/bilal/development/ALI_Auction/backend/tests/Feature/SecurityHardeningTest.php:20
+.[39;22m
+
+
+  [90mTests:[39m    [31;1m2 failed[39;22m[90m,[39m[39m [39m[32;1m167 passed[39;22m[90m (723 assertions)[39m
+  [90mDuration:[39m [39m22.40s[39m
+
